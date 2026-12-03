@@ -12,7 +12,14 @@ INCLUDE = -I$(mqcroot)/GNU/mod
 
 # === Libraries ===
 MKLLIB ?= $(if $(MKLROOT),$(MKLROOT)/lib/intel64,$(HOME)/miniconda3/envs/science/lib)
+GEMMT_SHIM := $(wildcard $(HOME)/lib/libgemmt.a)
+blalibs ?= $(if $(wildcard $(MKLLIB)/libmkl_rt.so),mkl,blalap)
+
+ifeq ($(blalibs),mkl)
 LIBS = $(mqcroot)/GNU/lib/libmqc.a -L$(MKLLIB) -Wl,-rpath,$(MKLLIB) -lmkl_rt -Wl,--no-as-needed -lpthread -lm -ldl
+else
+LIBS = $(mqcroot)/GNU/lib/libmqc.a -llapack $(GEMMT_SHIM) -lblas
+endif
 
 # === Default Build Target ===
 all: $(TARGET)

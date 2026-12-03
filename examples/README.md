@@ -3,7 +3,7 @@
 This example runs automatic CAP parameter selection for N2 and produces only:
 
 - [results/CAP_n2_pure_rcut_9.75.mat](results/CAP_n2_pure_rcut_9.75.mat): the real, unscaled AO CAP matrix
-  and the existing overlap/APO records in one binary matrix file.
+  and the overlap records in one binary matrix file.
 - [results/CAP_n2_pure_rcut_9.75.log](results/CAP_n2_pure_rcut_9.75.log): the calculation log, including geometry,
   grid settings, analytical/numerical overlap matrices, CAP matrix,
   traces, and automatic convergence results.

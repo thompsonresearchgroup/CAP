@@ -71,6 +71,8 @@ class Runner:
                 '--lebedev_grid',str(ROOT/f'lebedev/lebedev_{grid.angular}.txt'),
                 '--n_lebedev',str(grid.angular),'--n_radial',str(grid.radial),
                 '--r_cut',str(rcut),'--r_min','0','--automation_data']
+            if getattr(self.a,'vdw_shift',False):
+                command+=['--vdw_shift','--vdw_scale',str(getattr(self.a,'vdw_scale',1.0))]
             command+=['--auto_rmax'] if grid.extent is None else ['--r_max',str(grid.extent)]
             with logpath.open('w') as log:
                 subprocess.run(command,cwd=d,env=dict(os.environ,OMP_NUM_THREADS=str(self.a.threads),MKL_NUM_THREADS='1'),
@@ -239,6 +241,8 @@ def parser():
     p.add_argument('--loss-budget',type=float,default=1e-4)
     p.add_argument('--required-absorption',type=float,default=.99,help='necessary finite-basis capacity target over duration')
     p.add_argument('--reflection-tol',type=float,default=1e-3)
+    p.add_argument('--vdw-shift',action='store_true',help='shift atomic distances by Bondi/Mantina/Alvarez vdW radii')
+    p.add_argument('--vdw-scale',type=float,default=1.0,help='scale factor for --vdw-shift radii')
     return p
 
 

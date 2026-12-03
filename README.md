@@ -11,7 +11,9 @@ A successful calculation produces **one matrix file and one log file**.
 
 - GNU Fortran with OpenMP and GNU Make.
 - MQCPack **26.9.3**, built with compatible 8-byte default real/integer flags.
-- Intel MKL (`libmkl_rt`) for the current build configuration.
+- Intel MKL (`libmkl_rt`) when available (`blalibs=mkl`), with an automatic
+  fallback to standard LAPACK/BLAS (`blalibs=blalap`, optionally linking
+  `~/lib/libgemmt.a`).
 - Python **3.10 or newer**, NumPy and SciPy.
 - Gaussian is needed to generate new molecular matrix inputs, but not to run
   the supplied example.
@@ -26,7 +28,19 @@ paths. Third-party libraries are not bundled.
 
 ## Run a calculation
 
-From the project root:
+Standalone executable (automatically selects `r_min=0`, basis-tail `r_max`,
+density-tail `r_cut`, and MQCPack's built-in Lebedev grid; override any bound,
+enable `--vdw_shift`/`--vdw_scale`, select `--mapped_radial`, or choose a
+`--profile` such as `quadratic`, `cubic`, `quartic`, `power`, `capped`, or
+`manolopoulos`):
+
+```bash
+./noCAPs2withCAPs examples/inputs/n2_pure.mat
+./noCAPs2withCAPs examples/inputs/n2_pure.mat --r_min 0 --r_max 24 --r_cut 4.0 --vdw_shift --profile quadratic
+```
+
+Or with the grid-refinement driver from the project root (also supports
+`--vdw-shift` and `--vdw-scale`):
 
 ```bash
 python3 cap_auto.py examples/inputs/n2_pure.mat --output runs/n2

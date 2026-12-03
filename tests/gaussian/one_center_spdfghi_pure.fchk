@@ -55,16 +55,6 @@ MicOpt                                     I   N=           1
           -1
 Number of residues                         I                0
 Number of secondary structures             I                0
-SymInf integers                            I   N=          26
-           1           8           1           1           1           1
-          -1          -1          -1           1          -1          -1
-          -1           1          -1          -1          -1          -1
-           1           1           1          -1           1           1
-           1          -1
-RotTr to input orientation                 R   N=          12
-  0.00000000E+00  0.00000000E+00 -1.00000000E+00  0.00000000E+00  1.00000000E+00
-  0.00000000E+00  1.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00
-  0.00000000E+00  0.00000000E+00
 Number of contracted shells                I                7
 Number of primitive shells                 I                9
 Pure/Cartesian d shells                    I                0

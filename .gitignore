@@ -40,3 +40,7 @@ __pycache__/
 !/tests/gaussian/n2_pure_w1_gauss200.log
 !/tests/gaussian/n2_pure_w1_gauss300.log
 *.backup-*
+
+# Local reference notes and figures
+/Sommerfeld_Ehara_2015_JCTC_Voronoi_CAP.md
+/figures/

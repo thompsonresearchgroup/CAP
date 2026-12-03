@@ -63,6 +63,8 @@ why. It does not silently recommend these settings for molecular dynamics.
 | `--max-radial`, `--max-runs` | 1600, 50 | Hard limits, never interpreted as convergence |
 | `--run-timeout` | 300 | Per-executable timeout, seconds |
 | `--threads` | 2 | OpenMP threads; MKL threads fixed at 1 |
+| `--vdw-shift` | off | Shift atomic distances by Bondi/Mantina/Alvarez vdW radii |
+| `--vdw-scale` | 1.0 | Scale factor for `--vdw-shift` radii |
 | `--energies` | absent | Enables optional model eta/onset calibration |
 | `--etas` | 25 logarithmic values, 1e-5…1e-2 | Candidate eta values, hartree/bohr² |
 | `--model-end` | 30 | Hard-wall position in the 1D model |
